@@ -1,0 +1,103 @@
+/* Tre proposte per l'apertura della pagina Abbigliamento. Colori e carattere vengono da ../stile.css.
+   Come in home: niente riquadri con cornice, fasce a tutta larghezza, titoli sottili maiuscoli spaziati. */
+.scegli-proposta { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; padding: .6rem 1rem; font-size: .95rem; background: #120C0D; border-bottom: 1px solid var(--linea); }
+.scegli-proposta a { color: var(--testo-2); padding: .35rem 0; text-decoration: none; border-bottom: 1px solid transparent; }
+.scegli-proposta a:hover, .scegli-proposta a[aria-current] { color: var(--testo); border-color: var(--caramello); }
+.apertura-testa { padding-block: 3rem 2rem; }
+.apertura-testa h1 { max-width: none; }
+.occhiello { margin: 0 0 .8rem; color: var(--caramello-luce); letter-spacing: .32em; text-transform: uppercase; font-size: .85rem; }
+.apertura-testa p:last-child { margin: .8rem 0 0; color: var(--testo-2); max-width: 38rem; }
+.famiglia { margin: 0 0 .5rem; color: var(--caramello-luce); letter-spacing: .28em; text-transform: uppercase; font-size: .78rem; }
+.adatto { color: var(--caramello-luce); font-size: .95rem; }
+.simulazione { margin: 0; padding: .8rem 1.5rem; text-align: center; font-size: .85rem; color: var(--testo-2); }
+
+/* ===== A. Il campionario ===== */
+.campionario { display: flex; height: clamp(30rem, 74vh, 46rem); overflow: hidden; }
+.striscia { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; cursor: pointer; border-right: 1px solid rgba(243, 233, 226, .18);
+  transition: flex-grow .7s var(--lento); }
+.striscia.aperta { flex-grow: 5.5; cursor: default; }
+.striscia canvas { position: absolute; top: 0; left: 50%; max-width: none; transform: translate(calc(-50% + var(--dx, 0px)), var(--dy, 0px)) scale(1.08);
+  transition: transform .35s var(--morbido), filter .6s var(--morbido), opacity .8s var(--morbido); filter: brightness(.62) saturate(.8); opacity: 0; }
+.striscia canvas.pronta { opacity: 1; }
+.striscia.aperta canvas { filter: none; }
+.striscia::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(18, 12, 13, .95) 0%, rgba(18, 12, 13, .7) 30%, transparent 55%); }
+.luce { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(16rem 16rem at var(--x, 50%) var(--y, 40%), rgba(255, 226, 190, .34), transparent 70%); mix-blend-mode: soft-light; }
+.striscia:hover .luce { opacity: 1; }
+.striscia button { position: absolute; inset: 0; z-index: 3; width: 100%; background: none; border: 0; color: var(--testo); font: inherit; cursor: inherit; }
+.striscia button:focus-visible { outline-offset: -6px; }
+.striscia-nome { position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl; white-space: nowrap; text-transform: uppercase; letter-spacing: .22em; font-weight: 300; transition: opacity .3s; }
+.striscia.aperta .striscia-nome { opacity: 0; }
+.striscia-testo { position: absolute; left: 2rem; bottom: 1.5rem; z-index: 2; width: min(27rem, 50vw); pointer-events: none; opacity: 0; transform: translateY(24px); transition: opacity .35s, transform .35s var(--morbido); }
+.striscia.aperta .striscia-testo { opacity: 1; transform: none; transition: opacity .7s .25s, transform .9s .25s var(--lento); }
+.striscia-testo h2 { margin-bottom: .6rem; }
+.striscia-testo p { margin: 0 0 .5rem; }
+
+/* ===== Scelte comuni a B e C ===== */
+.scelte button { font: inherit; color: var(--testo-2); background: none; border: 0; cursor: pointer; text-transform: uppercase; letter-spacing: .12em; text-align: left; min-height: 2.9rem; transition: color .3s, border-color .3s, padding .4s var(--morbido); }
+.scelte button:hover { color: var(--testo); }
+.scelte button[aria-pressed="true"] { color: var(--testo); }
+
+/* ===== B. La lente ===== */
+.banco { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 19rem; gap: 2rem; align-items: center; max-width: 86rem; margin-inline: auto; padding: 0 1.5rem 1rem; }
+.banco .scelte { display: grid; }
+.banco .scelte button { border-bottom: 1px solid var(--linea); padding: .6rem 0; }
+.banco .scelte button[aria-pressed="true"] { padding-left: 1.1rem; border-color: var(--caramello); }
+.piano-lente { min-width: 0; }
+.banco .piano { position: relative; max-width: min(42rem, 76vh); margin-inline: auto; cursor: crosshair; touch-action: pan-y; }
+.banco .maglia { width: 100%; aspect-ratio: 1; transition: opacity .4s; }
+.banco .piano.attiva { cursor: none; }
+.lente { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .3s;
+  box-shadow: 0 0 0 2px var(--caramello), 0 0 0 7px rgba(18, 12, 13, .7), 0 30px 50px -10px rgba(0, 0, 0, .8); }
+.piano.attiva .lente { opacity: 1; }
+.scheda p { margin: 0 0 .8rem; color: var(--testo-2); }
+.scheda p.famiglia, .scheda p.adatto { color: var(--caramello-luce); }
+.scheda { min-height: 17rem; }
+.colori { display: flex; justify-content: center; gap: .6rem; margin-top: .5rem; }
+.colori button { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid var(--bordo-campo); cursor: pointer; transition: transform .3s var(--morbido), box-shadow .3s; }
+.colori button:hover { transform: translateY(-3px); }
+.colori button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--sfondo), 0 0 0 5px var(--caramello); }
+
+/* ===== C. Il telaio ===== */
+.telaio .scelte { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding-inline: 1.5rem; max-width: var(--larghezza); margin-inline: auto; }
+.telaio .scelte button { border-top: 1px solid var(--linea); padding: .8rem .5rem 1rem 0; font-size: .9rem; position: relative; }
+.telaio .scelte small { display: block; font-size: .68rem; letter-spacing: .28em; color: var(--testo-2); }
+.telaio .scelte button::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--caramello); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--morbido); }
+.telaio .scelte button:hover::after { transform: scaleX(.35); }
+.telaio .scelte button[aria-pressed="true"]::after { transform: scaleX(1); }
+.telaio .piano { position: relative; height: clamp(26rem, 66vh, 42rem); cursor: none; overflow: hidden; touch-action: none; }
+.telaio canvas { width: 100%; height: 100%; }
+.attrezzo { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; }
+.piano.attivo .attrezzo { opacity: 1; }
+/* ago per il ricamo, racla per la stampa */
+.attrezzo::before { content: ""; position: absolute; left: -2px; bottom: 0; width: 4px; height: 5.5rem; transform-origin: bottom center; transform: rotate(32deg);
+  background: linear-gradient(90deg, #8d8680, #fff 45%, #77706b); border-radius: 4px 4px 50% 50% / 4px 4px 100% 100%; filter: drop-shadow(6px 8px 5px rgba(0, 0, 0, .6)); }
+.telaio[data-famiglia="Stampa"] .attrezzo::before { left: -44px; bottom: -8px; width: 88px; height: 18px; transform: rotate(-14deg); border-radius: 4px; background: linear-gradient(#c99a6b 55%, #14100f 56%); }
+@media (prefers-reduced-motion: no-preference) {
+  .telaio[data-famiglia="Ricamo"] .piano.attivo .attrezzo::before { animation: punto .16s ease-in-out infinite alternate; }
+  @keyframes punto { to { translate: 0 -9px; } }
+}
+.barra { height: 2px; background: var(--linea); }
+.barra span { display: block; height: 100%; background: var(--caramello); transform: scaleX(var(--fatto, 0)); transform-origin: left; transition: transform .2s; }
+.telaio-sotto { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; padding-top: 1.5rem; }
+.telaio-sotto .scheda { min-height: 11rem; }
+.comandi { display: flex; flex-direction: column; align-items: flex-end; gap: .75rem; }
+.comandi .azioni { margin: 0; }
+.stato { margin: 0; letter-spacing: .12em; text-transform: uppercase; font-size: .9rem; }
+
+@media (max-width: 56rem) {
+  .campionario { flex-direction: column; height: auto; }
+  .striscia { flex: 0 0 4.25rem; height: 4.25rem; border-right: 0; border-bottom: 1px solid rgba(243, 233, 226, .18); transition: flex-basis .6s var(--lento), height .6s var(--lento); }
+  .striscia.aperta { flex-basis: 30rem; height: 30rem; }
+  .striscia-nome { left: 1.5rem; bottom: 1.3rem; transform: none; writing-mode: horizontal-tb; }
+  .striscia-testo { left: 1.5rem; right: 1.5rem; width: auto; }
+  .banco { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .banco .scelte { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+  .banco .scelte button { font-size: .85rem; }
+  .scheda { min-height: 0; }
+  .telaio .scelte { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+  .telaio .piano { height: 24rem; }
+  .telaio-sotto { grid-template-columns: minmax(0, 1fr); }
+  .comandi { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .striscia, .striscia *, .scelte button, .scelte button::after, .lente { transition: none !important; } }
