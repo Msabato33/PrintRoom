@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chiedi un preventivo – PrintRoom</title>
+<meta name="description" content="Chiedi un preventivo per packaging, abbigliamento o eventi privati, con il modulo o su WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1A1213">
+<script>document.documentElement.classList.add("js");</script>
+<!-- Prototipo: font da Google Fonts. Nel sito vero vanno salvati sul sito (un servizio esterno in meno). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+
+<div class="bozza" role="note">Prototipo da approvare: testi provvisori, foto prese da archivi gratuiti (non sono lavori di PrintRoom). Le parti <mark class="da-confermare">evidenziate così</mark> vanno confermate</div>
+
+<header class="testata">
+  <div class="contenitore">
+    <a class="marchio" href="index.html" aria-label="PrintRoom, home">
+      <!-- Simbolo provvisorio: bozza c1 da Website/logo/concept-v4, logo non ancora scelto -->
+      <svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#1E2022" d="M32 32H176V68H68V176H32Z"/><path fill="#E85D04" d="M224 224H80V188H188V80H224Z"/><path fill="#1E2022" d="M104 104H152V152H104Z"/></svg>
+      <span>PrintRoom</span>
+    </a>
+    <button class="menu-apri" type="button" aria-expanded="false" aria-controls="nav-principale"><span aria-hidden="true"></span>Menu</button>
+    <nav class="nav-principale" id="nav-principale" aria-label="Menu principale">
+      <div>
+        <ul class="menu">
+          <li><a href="abbigliamento.html">Abbigliamento</a></li>
+          <li><a href="packaging.html">Packaging ed espositori</a></li>
+          <li><a href="eventi.html">Eventi privati</a></li>
+          <li><a href="chi-siamo.html">Chi siamo</a></li>
+          <li class="menu-cta"><a href="preventivo.html" aria-current="page">Preventivo</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="blocco blocco-titolo" aria-labelledby="t-pagina">
+    <div class="contenitore" data-rivela>
+      <h1 id="t-pagina">Chiedi un preventivo</h1>
+      <p class="sotto">Scrivici cosa ti serve e ti rispondiamo per email o per telefono. Il preventivo è gratuito <em class="da-confermare">(confermare)</em></p>
+    </div>
+  </section>
+
+  <section class="preventivo blocco" aria-label="Modulo e WhatsApp">
+    <div class="contenitore">
+      <div data-rivela>
+        <h2>Due modi per scriverci</h2>
+        <p class="leggero">Con il modulo, se vuoi descrivere la richiesta. Su WhatsApp, se hai una foto o un disegno della tua idea: si allega direttamente in chat</p>
+        <div class="whatsapp-box">
+          <p><strong>Hai una foto della tua idea?</strong></p>
+          <a class="bottone" href="#" data-whatsapp>Scrivici su WhatsApp</a>
+        </div>
+      </div>
+
+      <form id="modulo" novalidate aria-label="Richiesta di preventivo">
+        <div class="riga">
+          <div>
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="contatto">Email o telefono</label>
+            <input id="contatto" name="contatto" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="riga">
+          <div>
+            <label for="cosa">Cosa ti serve</label>
+            <select id="cosa" name="cosa" required>
+              <option value="">Scegli</option>
+              <option>Packaging o espositori</option>
+              <option>Abbigliamento con il mio marchio</option>
+              <option>Capi da lavoro</option>
+              <option>Evento privato</option>
+              <option>Altro</option>
+            </select>
+          </div>
+          <div>
+            <label for="quantita">Quantità <span class="facoltativo">(indicativa)</span></label>
+            <input id="quantita" name="quantita" inputmode="numeric">
+          </div>
+        </div>
+        <div>
+          <label for="messaggio">Descrivi l'idea</label>
+          <textarea id="messaggio" name="messaggio" required placeholder="Per esempio: 50 t-shirt nere con logo ricamato sul petto, per fine marzo"></textarea>
+        </div>
+        <!-- campo trappola per i bot: le persone non lo vedono -->
+        <div class="nascosto" aria-hidden="true">
+          <label for="sito">Lascia vuoto</label>
+          <input id="sito" name="sito" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="nota">Usiamo questi dati solo per risponderti. Leggi l'<a href="#">informativa privacy</a></p>
+        <div><button class="bottone" type="submit">Invia la richiesta</button></div>
+        <div id="esito" class="esito" role="status" hidden></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="passi blocco" aria-labelledby="t-passi">
+    <div class="contenitore">
+      <h2 id="t-passi">Cosa succede dopo</h2>
+      <ol>
+        <li data-rivela><h3>Ci racconti l'idea</h3><p>Con il modulo qui sopra o su WhatsApp</p></li>
+        <li data-rivela><h3>Preventivo in 24 ore</h3><p>Materiali, tecnica di stampa, tempi e costo</p></li>
+        <li data-rivela><h3>Approvi e stampiamo</h3><p>Quando sei d'accordo partiamo con la produzione</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenitore">
+    <div>
+      <p><strong>PrintRoom</strong></p>
+      <p>P.IVA <em class="da-confermare">da sentire con il commercialista</em></p>
+      <p>Email <em class="da-confermare">da creare</em></p>
+      <p>WhatsApp <em class="da-confermare">numero</em></p>
+    </div>
+    <ul>
+      <li><a href="#">Privacy</a> <em class="da-confermare">da scrivere</em></li>
+      <li><a href="#">Cookie</a> <em class="da-confermare">da scrivere</em></li>
+    </ul>
+  </div>
+</footer>
+
+<a class="wa-fisso" href="#" data-whatsapp aria-label="Scrivici su WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>
